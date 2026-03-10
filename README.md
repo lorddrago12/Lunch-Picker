@@ -14,7 +14,6 @@ The **Lunch Picker Program** is a small JavaScript project that helps you manage
 ### Files
 
 - `app.js` – Contains the `lunches` array and all the lunch-management functions.
-- `instructions` – Original lab instructions and user stories that the app implements.
 
 ### Getting Started
 
@@ -113,4 +112,5 @@ removeFirstLunch(lunches);
 removeLastLunch(lunches);
 
 showLunchMenu(lunches);
+
 ```
