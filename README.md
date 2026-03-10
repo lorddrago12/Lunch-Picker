@@ -1,116 +1,77 @@
-## Lunch Picker Program
+# 🥗 Lunch Picker
 
-The **Lunch Picker Program** is a small JavaScript project that helps you manage a list of lunch options. You can add and remove items from the menu and randomly select a lunch from the available options.
+A simple JavaScript utility for managing and picking lunch menu items. Add, remove, and randomly select lunch options from a list.
 
-### Features
+## Functions
 
-- **Add lunch to end**: Append a new lunch item to the end of the menu with `addLunchToEnd`.
-- **Add lunch to start**: Insert a new lunch item at the beginning of the menu with `addLunchToStart`.
-- **Remove last lunch**: Remove the last item from the menu with `removeLastLunch`.
-- **Remove first lunch**: Remove the first item from the menu with `removeFirstLunch`.
-- **Pick random lunch**: Randomly select a lunch item from the menu with `getRandomLunch`.
-- **Show lunch menu**: Display all current lunch options with `showLunchMenu`.
-
-### Files
-
-- `app.js` – Contains the `lunches` array and all the lunch-management functions.
-
-### Getting Started
-
-#### Prerequisites
-
-You only need:
-
-- A recent version of **Node.js**, or
-- A modern **web browser** (to run the code in the developer console).
-
-#### Running with Node.js
-
-1. Open a terminal in the project folder:
-   - `c:\Users\Hp\Desktop\Coding Porjects\ Lunch Picker Program`
-2. Run Node with the file:
-
-   ```bash
-   node app.js
-   ```
-
-3. You can also open a Node REPL to experiment:
-
-   ```bash
-   node
-   ```
-
-   Then paste the contents of `app.js` into the REPL and press Enter.
-
-#### Using in a Browser Console
-
-1. Open `app.js` in a text editor.
-2. Copy all of its contents.
-3. Open your browser’s Developer Tools (usually F12 or Ctrl+Shift+I).
-4. Go to the **Console** tab and paste the code, then press Enter.
-
-Now you can call the functions directly in the console.
-
-### API Reference
-
-All functions work with the `lunches` array defined at the top of `app.js`.
-
-- **`addLunchToEnd(lunches, lunchItem)`**
-  - Adds `lunchItem` (a string) to the end of `lunches`.
-  - Logs: `"[Lunch Item] added to the end of the lunch menu."`
-  - Returns the updated array.
-
-- **`addLunchToStart(lunches, lunchItem)`**
-  - Adds `lunchItem` to the start of `lunches`.
-  - Logs: `"[Lunch Item] added to the start of the lunch menu."`
-  - Returns the updated array.
-
-- **`removeLastLunch(lunches)`**
-  - Removes the last item from `lunches` (if any).
-  - Logs either:
-    - `"[Lunch Item] removed from the end of the lunch menu."` or
-    - `"No lunches to remove."` if the array is empty.
-  - Returns the updated array.
-
-- **`removeFirstLunch(lunches)`**
-  - Removes the first item from `lunches` (if any).
-  - Logs either:
-    - `"[Lunch Item] removed from the start of the lunch menu."` or
-    - `"No lunches to remove."` if the array is empty.
-  - Returns the updated array.
-
-- **`getRandomLunch(lunches)`**
-  - Picks a random item from `lunches`.
-  - Logs either:
-    - `"Randomly selected lunch: [Lunch Item]"` or
-    - `"No lunches available."` if the array is empty.
-  - Returns the selected lunch item (or `undefined` if none).
-
-- **`showLunchMenu(lunches)`**
-  - If there are items, logs:
-    - `"Menu items: [Lunch Item], [Lunch Item], ..."`
-  - If the array is empty, logs:
-    - `"The menu is empty."`
-
-### Example Usage
+### `addLunchToEnd(lunches, lunchItem)`
+Adds a lunch item to the **end** of the menu array.
 
 ```js
-// start with an empty menu
-console.log(lunches); // []
-
 addLunchToEnd(lunches, "Pizza");
-addLunchToEnd(lunches, "Salad");
+// → "Pizza added to the end of the lunch menu."
+```
+
+### `addLunchToStart(lunches, lunchItem)`
+Adds a lunch item to the **beginning** of the menu array.
+
+```js
+addLunchToStart(lunches, "Sushi");
+// → "Sushi added to the start of the lunch menu."
+```
+
+### `removeLastLunch(lunches)`
+Removes the **last** item from the menu. Logs a message if the menu is empty.
+
+```js
+removeLastLunch(lunches);
+// → "Pizza removed from the end of the lunch menu."
+```
+
+### `removeFirstLunch(lunches)`
+Removes the **first** item from the menu. Logs a message if the menu is empty.
+
+```js
+removeFirstLunch(lunches);
+// → "Sushi removed from the start of the lunch menu."
+```
+
+### `getRandomLunch(lunches)`
+Picks and returns a **random** lunch item from the menu. Returns `undefined` if the menu is empty.
+
+```js
+getRandomLunch(lunches);
+// → "Randomly selected lunch: Tacos"
+```
+
+### `showLunchMenu(lunchItems)`
+Logs all current items in the menu as a comma-separated list, or a message if the menu is empty.
+
+```js
+showLunchMenu(lunches);
+// → "Menu items: Sushi, Tacos, Burrito"
+```
+
+## Usage Example
+
+```js
+const lunches = [];
+
+addLunchToEnd(lunches, "Burrito");
+addLunchToEnd(lunches, "Tacos");
 addLunchToStart(lunches, "Sushi");
 
 showLunchMenu(lunches);
-// Menu items: Sushi, Pizza, Salad
+// → "Menu items: Sushi, Burrito, Tacos"
 
 getRandomLunch(lunches);
-// Randomly selected lunch: [one of the items]
+// → "Randomly selected lunch: Burrito"
 
-removeFirstLunch(lunches);
 removeLastLunch(lunches);
-
-showLunchMenu(lunches);
-
+// → "Tacos removed from the end of the lunch menu."
 ```
+
+## Notes
+
+- All functions that modify the array do so **in place** and also return the updated array.
+- The `lunches` array must be initialized before being passed to any function.
